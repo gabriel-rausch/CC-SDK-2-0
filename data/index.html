@@ -1,11 +1,160 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="de">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+<meta charset="UTF-8">
+<title>CC-Bot Settings</title>
+<style>
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #1e1e2f;
+    color: #e0e0e0;
+    margin: 10%;
+    padding: 0 10px;
+
+  }
+
+  h1 {
+    text-align: center;
+    color: #ffcc00;
+    margin-top: 20px;
+  }
+
+  pre {
+    background: #2a2a40;
+    padding: 10px;
+    border-radius: 8px;
+    color: #8fff8f;
+    text-align: left;
+    font-size: 1.1em;
+  }
+
+  .context {
+    text-align: center;
+    font-style: italic;
+    color: #aaa;
+    margin-bottom: 20px;
+  }
+
+  .info-box {
+    background:#333;
+    padding:15px;
+    border-radius:10px;
+    margin-bottom:20px;
+  }
+
+  .touch-card {
+    background: #2a2a40;
+    padding:15px;
+    margin-bottom: 15px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+  }
+
+  .slider-row {
+    display:flex;
+    align-items:center;
+    gap:10px;
+    width:100%;
+  }
+
+  .slider-row input[type=range] {
+    flex:1;
+  }
+
+  .slider-row span {
+    font-size: 0.9em;
+    min-width:40px;
+  }
+
+  input[type=text] {
+    width: 50px;
+    padding:3px;
+    border-radius:5px;
+    border: none;
+    text-align:center;
+    background:#444;
+    color:#fff;
+  }
+
+  input[type=submit] {
+    background:#ffcc00;
+    color:#000;
+    font-weight:bold;
+    padding:10px 20px;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+    margin-top:10px;
+  }
+
+  input[type=submit]:hover {
+    background:#ffaa00;
+  }
+
+  label {
+    display:flex;
+    align-items:center;
+    gap:5px;
+    font-size:0.95em;
+  }
+
+  a {
+    color:#ff8888;
+    text-decoration:none;
+    display:block;
+    margin-top:10px;
+    text-align:center;
+  }
+
+  a:hover {
+    text-decoration:underline;
+  }
+
+  @media (max-width:600px){
+    .slider-row {
+      flex-direction: column;
+      align-items:flex-start;
+    }
+    input[type=text] {
+      width: 100%;
+    }
+  }
+
+</style>
 </head>
+
 <body>
-    <h1>Test</h1>
+<h1>CC-Bot Settings</h1>
+
+
+<form action="/set" method="get">
+
+%TOUCH_SETTINGS%
+
+<input type="submit" value="Speichern">
+<br><hr>
+<a href="/reset">Reset to Defaults</a>
+</form>
+
+<pre>
+ /\_/\
+( o.o ) ESP says hi 😺
+ > ^ <
+</pre>
+
+<p class="context">Creative Coding @ HFU</p>
+
+<div class="info-box">
+<b>MAC-Adresse:</b> %MAC%<br>
+<b>Bluetooth-Gerätename:</b> %DEVICENAME%<br>
+<b>WiFi-Netzwerk:</b> %SSID%<br>
+<b>IP:</b> %IP%<br>
+<b>Firmware:</b> CC-SDK 2.0<br>
+<b>Firmware Build:</b> %BUILD%<br>
+<b>Chip Model:</b> ESP32<br>
+<b>Cores:</b> %CORES%<br>
+<b>CPU Frequency:</b> %CPUFREQ% MHz<br>
+</div>
+
 </body>
 </html>
