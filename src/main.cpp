@@ -42,6 +42,11 @@ String generateTouchHtml() {
 
     html += "<h3>Touch Pin " + String(touchPins[i]) + "</h3>";
 
+    html += "<div>";
+    html += "Aktueller Wert: ";
+    html += "<span id='touchVal" + String(i) + "' style='font-weight:bold;'>0</span>";
+    html += "</div><br>";
+
     html += "Empfindlichkeit:<br>";
 
     html += "<div class='sliderRow'>";
@@ -62,6 +67,27 @@ String generateTouchHtml() {
   }
 
   return html;
+}
+
+
+
+String getTouchValuesJSON() {
+
+  String json = "{";
+
+  for (int i = 0; i < NUM_TOUCH; i++) {
+
+    int value = touchRead(touchPins[i]);
+
+    json += "\"t" + String(i) + "\":" + String(value);
+    json += ",\"thr" + String(i) + "\":" + String(thresholds[i]);
+
+    if (i < NUM_TOUCH - 1) json += ",";
+  }
+
+  json += "}";
+
+  return json;
 }
 
 
@@ -96,6 +122,12 @@ String loadHtml() {
 
 void handleRoot() {
   server.send(200, "text/html", loadHtml());
+}
+
+
+
+void handleTouchValues() {
+  server.send(200, "application/json", getTouchValuesJSON());
 }
 
 
@@ -199,6 +231,8 @@ void setup() {
   server.on("/", handleRoot);
   server.on("/set", handleSet);
   server.on("/reset", handleReset);
+  server.on("/touch", handleTouchValues);
+
   server.begin();
 
 

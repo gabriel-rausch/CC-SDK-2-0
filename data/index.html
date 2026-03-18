@@ -155,6 +155,39 @@
 <b>Cores:</b> %CORES%<br>
 <b>CPU Frequency:</b> %CPUFREQ% MHz<br>
 </div>
+<script>
 
+function updateTouchValues(){
+
+  fetch('/touch')
+  .then(response => response.json())
+  .then(data => {
+
+    for(let i=0;i<4;i++){
+
+      let el = document.getElementById("touchVal"+i);
+
+      if(!el) continue;
+
+      let val = data["t"+i];
+      let thr = data["thr"+i];
+
+      el.innerText = val;
+
+      if(val < thr){
+        el.style.color = "green";
+      } else {
+        el.style.color = "inherit";
+      }
+ 
+    }
+
+  });
+
+}
+
+setInterval(updateTouchValues,100);
+
+</script>
 </body>
 </html>
